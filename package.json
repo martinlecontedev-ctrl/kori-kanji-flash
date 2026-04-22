@@ -1,0 +1,41 @@
+{
+  "name": "kori-kanji-flash",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "kanji:fetch": "node scripts/fetch-kanji.mjs",
+    "kanji:fetch-strokes": "node scripts/fetch-strokes.mjs",
+    "kanji:fetch-compounds": "node scripts/fetch-compounds.mjs",
+    "kanji:fetch-sentences": "node scripts/fetch-sentences.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.4",
+    "@tanstack/react-router": "^1.168.23",
+    "dexie": "^4.4.2",
+    "dexie-react-hooks": "^4.4.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "tailwindcss": "^4.2.4",
+    "ts-fsrs": "^5.3.2",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^24.12.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.5.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.2",
+    "vite": "^8.0.9"
+  }
+}

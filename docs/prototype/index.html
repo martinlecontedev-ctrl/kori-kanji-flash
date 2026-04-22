@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kōri · Kanji Flash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+JP:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<style>
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  .view-enter { animation: fadeSlide 500ms ease; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="data.js"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="views/home.jsx"></script>
+<script type="text/babel" src="views/discover.jsx"></script>
+<script type="text/babel" src="views/review.jsx"></script>
+<script type="text/babel" src="views/detail.jsx"></script>
+
+<script type="text/babel">
+  const { useState, useEffect } = React;
+
+  function App() {
+    const [view, setView] = useState(() => {
+      try { return localStorage.getItem("kori.view") || "home"; } catch { return "home"; }
+    });
+
+    useEffect(() => {
+      try { localStorage.setItem("kori.view", view); } catch {}
+    }, [view]);
+
+    return (
+      <div className="page">
+        <div className="container">
+          <Nav view={view} setView={setView} />
+        </div>
+        <div className="container" data-screen-label={view}>
+          <div key={view} className="view-enter">
+            {view === "home"     && <HomeView setView={setView} />}
+            {view === "discover" && <DiscoverView setView={setView} />}
+            {view === "review"   && <ReviewView setView={setView} />}
+            {view === "detail"   && <DetailView setView={setView} />}
+          </div>
+        </div>
+        <footer style={{borderTop:"1px solid var(--hairline)", marginTop:"auto"}}>
+          <div className="container" style={{padding:"24px 40px", display:"flex", justifyContent:"space-between", alignItems:"center"}}>
+            <div className="small mono" style={{fontSize:11, letterSpacing:"0.1em"}}>
+              KŌRI · v0.1 · 氷
+            </div>
+            <div className="small" style={{fontSize:11}}>
+              Spaced repetition, at your pace.
+            </div>
+          </div>
+        </footer>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
